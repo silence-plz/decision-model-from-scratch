@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="430" viewBox="0 0 1120 430" role="img" aria-labelledby="title desc">
+  <title id="title">Temperature scaling workflow</title>
+  <desc id="desc">A frozen model produces logits which are divided by one positive learned temperature before softmax. Cross entropy on a calibration set updates only the temperature.</desc>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3Z" fill="#60717c"/></marker><style>.h{font:700 19px system-ui,sans-serif;fill:#182833}.t{font:15px system-ui,sans-serif;fill:#425660}.s{font:13px system-ui,sans-serif;fill:#60717c}.b{stroke:#60717c;stroke-width:2}.l{stroke:#60717c;stroke-width:2.5;fill:none;marker-end:url(#a)}</style></defs>
+  <rect width="1120" height="430" rx="18" fill="#f3f0e9"/><text x="40" y="48" class="h">Post-training calibration: learn one positive scalar</text>
+  <rect x="40" y="112" width="210" height="180" rx="14" fill="#d9d8e8" class="b"/><text x="78" y="157" class="h">Trained model</text><text x="83" y="194" class="t">weights frozen</text><text x="71" y="238" class="s">state + question + options</text>
+  <rect x="330" y="112" width="170" height="180" rx="14" fill="#dde8e5" class="b"/><text x="380" y="157" class="h">Logits</text><text x="373" y="198" class="t">[6, 2, 0]</text><text x="358" y="238" class="s">stored calibration data</text>
+  <rect x="580" y="112" width="200" height="180" rx="14" fill="#eadcb7" class="b"/><text x="610" y="157" class="h">Divide by T</text><text x="622" y="198" class="t">T = exp(θ)</text><text x="602" y="238" class="s">only θ is optimized</text>
+  <rect x="860" y="112" width="220" height="180" rx="14" fill="#cadfdf" class="b"/><text x="932" y="157" class="h">Softmax</text><text x="910" y="198" class="t">scaled probabilities</text><text x="904" y="238" class="s">prediction order unchanged</text>
+  <line x1="250" y1="202" x2="323" y2="202" class="l"/><line x1="500" y1="202" x2="573" y2="202" class="l"/><line x1="780" y1="202" x2="853" y2="202" class="l"/>
+  <path d="M970 300V350H680V300" class="l"/><text x="724" y="382" class="t">cross-entropy with calibration labels updates θ</text>
+</svg>

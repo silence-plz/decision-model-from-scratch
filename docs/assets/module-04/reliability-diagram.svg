@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="540" viewBox="0 0 940 540" role="img" aria-labelledby="title desc">
+  <title id="title">Reliability diagram</title>
+  <desc id="desc">A chart of empirical accuracy against mean confidence with a perfect calibration diagonal, overconfident points below it, and underconfident points above it.</desc>
+  <defs>
+    <style>.h{font:700 21px system-ui,sans-serif;fill:#182833}.t{font:15px system-ui,sans-serif;fill:#425660}.s{font:13px system-ui,sans-serif;fill:#60717c}.grid{stroke:#d2d5d1;stroke-width:1}.axis{stroke:#425660;stroke-width:2}.ideal{stroke:#548c8c;stroke-width:4;fill:none}.over{fill:#c5a45f;stroke:#7c672f;stroke-width:2}.under{fill:#918eae;stroke:#595573;stroke-width:2}</style>
+  </defs>
+  <rect width="940" height="540" rx="18" fill="#f3f0e9"/>
+  <text x="42" y="46" class="h">Confidence should match observed accuracy</text>
+  <g transform="translate(95 78)">
+    <rect width="400" height="400" fill="#faf8f3" stroke="#60717c" stroke-width="2"/>
+    <path d="M0 320H400 M0 240H400 M0 160H400 M0 80H400 M80 0V400 M160 0V400 M240 0V400 M320 0V400" class="grid"/>
+    <path d="M0 400L400 0" class="ideal"/>
+    <circle cx="240" cy="240" r="8" class="over"/><circle cx="300" cy="180" r="8" class="over"/><circle cx="360" cy="100" r="8" class="over"/>
+    <circle cx="180" cy="140" r="8" class="under"/><circle cx="260" cy="80" r="8" class="under"/>
+    <path d="M0 0V400H400" class="axis" fill="none"/>
+    <text x="-12" y="405" text-anchor="end" class="s">0.0</text><text x="-12" y="325" text-anchor="end" class="s">0.2</text><text x="-12" y="245" text-anchor="end" class="s">0.4</text><text x="-12" y="165" text-anchor="end" class="s">0.6</text><text x="-12" y="85" text-anchor="end" class="s">0.8</text><text x="-12" y="5" text-anchor="end" class="s">1.0</text>
+    <text x="0" y="424" text-anchor="middle" class="s">0.0</text><text x="80" y="424" text-anchor="middle" class="s">0.2</text><text x="160" y="424" text-anchor="middle" class="s">0.4</text><text x="240" y="424" text-anchor="middle" class="s">0.6</text><text x="320" y="424" text-anchor="middle" class="s">0.8</text><text x="400" y="424" text-anchor="middle" class="s">1.0</text>
+    <text x="200" y="462" text-anchor="middle" class="t">Mean confidence</text><text transform="translate(-65 200) rotate(-90)" text-anchor="middle" class="t">Empirical accuracy</text>
+  </g>
+  <g transform="translate(570 126)">
+    <line x1="0" y1="0" x2="52" y2="0" class="ideal"/><text x="70" y="5" class="t">Perfect calibration</text>
+    <circle cx="26" cy="76" r="8" class="over"/><text x="70" y="81" class="t">Overconfident</text><text x="70" y="104" class="s">accuracy &lt; confidence</text>
+    <circle cx="26" cy="156" r="8" class="under"/><text x="70" y="161" class="t">Underconfident</text><text x="70" y="184" class="s">accuracy &gt; confidence</text>
+    <rect x="0" y="232" width="302" height="112" rx="12" fill="#dde8e5"/>
+    <text x="18" y="262" class="h">Read each bin</text><text x="18" y="293" class="t">Horizontal: what the model said</text><text x="18" y="320" class="t">Vertical: what happened</text>
+  </g>
+</svg>
