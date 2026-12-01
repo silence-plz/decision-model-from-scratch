@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc">
+  <title id="title">Four questions for probabilistic decisions</title>
+  <desc id="desc">A probability distribution connects to confidence and uncertainty, while held-out labels enable accuracy and calibration measurements.</desc>
+  <defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#63727c"/></marker><style>.h{font:700 19px system-ui,sans-serif;fill:#192a34}.t{font:15px system-ui,sans-serif;fill:#425660}.s{font:13px system-ui,sans-serif;fill:#63727c}.b{stroke:#63727c;stroke-width:2}.l{stroke:#63727c;stroke-width:2;fill:none;marker-end:url(#a)}</style></defs>
+  <rect width="1120" height="420" rx="18" fill="#f3f0e9"/><text x="40" y="46" class="h">One model output, four different questions</text>
+  <rect x="40" y="105" width="220" height="210" rx="14" fill="#dde8e5" class="b"/><text x="73" y="145" class="h">Model distribution</text><text x="70" y="194" class="t">A  0.70</text><text x="70" y="227" class="t">B  0.20</text><text x="70" y="260" class="t">C  0.10</text>
+  <rect x="360" y="82" width="220" height="108" rx="14" fill="#eadcb7" class="b"/><text x="399" y="121" class="h">Confidence</text><text x="388" y="153" class="t">Winner's probability</text>
+  <rect x="360" y="230" width="220" height="108" rx="14" fill="#d9d8e8" class="b"/><text x="397" y="269" class="h">Uncertainty</text><text x="383" y="301" class="t">Spread of probability</text>
+  <rect x="720" y="82" width="340" height="108" rx="14" fill="#cadfdf" class="b"/><text x="757" y="121" class="h">Accuracy</text><text x="757" y="153" class="t">Selected option vs. held-out label</text>
+  <rect x="720" y="230" width="340" height="108" rx="14" fill="#d5dfcf" class="b"/><text x="757" y="269" class="h">Calibration</text><text x="757" y="301" class="t">Probabilities vs. repeated outcomes</text>
+  <line x1="260" y1="175" x2="352" y2="140" class="l"/><line x1="260" y1="245" x2="352" y2="280" class="l"/><path d="M580 136H712" class="l"/><path d="M580 284H712" class="l"/>
+  <text x="615" y="117" class="s">needs labels</text><text x="615" y="265" class="s">needs groups + labels</text><text x="40" y="386" class="s">A correct prediction can be underconfident, overconfident, or well calibrated only in relation to other predictions.</text>
+</svg>
