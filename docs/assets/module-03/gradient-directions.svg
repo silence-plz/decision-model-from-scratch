@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="450" viewBox="0 0 1080 450" role="img" aria-labelledby="title desc">
+  <title id="title">Hard-label and soft-label gradient directions</title>
+  <desc id="desc">For prediction 0.9, 0.05, 0.05, hard labels push the first logit up while soft labels push it down and the alternatives up.</desc>
+  <defs><marker id="up" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 8L4 0l4 8z" fill="#548c8c"/></marker><marker id="down" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0l4 8 4-8z" fill="#b07b62"/></marker><style>.h{font:700 19px system-ui;fill:#182833}.t{font:15px system-ui;fill:#425660}.s{font:13px system-ui;fill:#60717c}.p{fill:#faf8f3;stroke:#60717c;stroke-width:2}.u{stroke:#548c8c;stroke-width:4}.d{stroke:#b07b62;stroke-width:4}</style></defs>
+  <rect width="1080" height="450" rx="18" fill="#f3f0e9"/><text x="38" y="45" class="h">Same prediction p = [0.90, 0.05, 0.05] · different targets</text>
+  <g transform="translate(40 78)"><rect width="470" height="320" rx="14" class="p"/><text x="24" y="38" class="h">Hard target q = [1, 0, 0]</text>
+  <text x="50" y="100" class="t">Casual</text><text x="50" y="180" class="t">Formal</text><text x="50" y="260" class="t">Sports</text>
+  <line x1="220" y1="130" x2="220" y2="82" class="u" marker-end="url(#up)"/><line x1="220" y1="152" x2="220" y2="200" class="d" marker-end="url(#down)"/><line x1="220" y1="232" x2="220" y2="280" class="d" marker-end="url(#down)"/>
+  <text x="275" y="104" class="s">−0.10 · increase</text><text x="275" y="184" class="s">+0.05 · decrease</text><text x="275" y="264" class="s">+0.05 · decrease</text></g>
+  <g transform="translate(570 78)"><rect width="470" height="320" rx="14" class="p"/><text x="24" y="38" class="h">Soft target q = [0.6, 0.3, 0.1]</text>
+  <text x="50" y="100" class="t">Casual</text><text x="50" y="180" class="t">Formal</text><text x="50" y="260" class="t">Sports</text>
+  <line x1="220" y1="72" x2="220" y2="120" class="d" marker-end="url(#down)"/><line x1="220" y1="210" x2="220" y2="162" class="u" marker-end="url(#up)"/><line x1="220" y1="290" x2="220" y2="242" class="u" marker-end="url(#up)"/>
+  <text x="275" y="104" class="s">+0.30 · decrease</text><text x="275" y="184" class="s">−0.25 · increase</text><text x="275" y="264" class="s">−0.05 · increase</text></g>
+  <text x="40" y="428" class="s">Arrows show the parameter-update direction under gradient descent; numeric values are ∂L/∂z = p − q.</text>
+</svg>
