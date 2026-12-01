@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="215" viewBox="0 0 1120 430" role="img" aria-labelledby="title desc">
+  <title id="title">Decision model pipeline</title>
+  <desc id="desc">State, question, and options enter a contextual model. A shared scorer produces one logit per option and softmax converts them into probabilities.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#60717c"/></marker>
+    <style>.h{font:700 19px system-ui,sans-serif;fill:#182833}.t{font:15px system-ui,sans-serif;fill:#425660}.s{font:13px system-ui,sans-serif;fill:#60717c}.box{stroke:#60717c;stroke-width:2}.line{stroke:#60717c;stroke-width:2.5;fill:none;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1120" height="430" rx="18" fill="#f3f0e9"/>
+  <text x="40" y="46" class="h">From an explicit question to a typed distribution</text>
+  <rect x="40" y="82" width="250" height="282" rx="14" fill="#dde8e5" class="box"/>
+  <text x="62" y="116" class="h">Decision schema</text>
+  <text x="62" y="154" class="s">STATE</text><text x="62" y="178" class="t">Customer search context</text>
+  <text x="62" y="220" class="s">QUESTION</text><text x="62" y="244" class="t">Which product?</text>
+  <text x="62" y="286" class="s">OPTIONS</text><text x="62" y="310" class="t">A · B · C · Other</text>
+  <rect x="370" y="132" width="210" height="180" rx="14" fill="#d9d8e8" class="box"/>
+  <text x="405" y="178" class="h">Context model</text><text x="402" y="211" class="t">Represent each option</text><text x="416" y="237" class="t">in its context</text><text x="418" y="277" class="s">hₐ  hᵦ  h꜀  hₒ</text>
+  <rect x="660" y="132" width="180" height="180" rx="14" fill="#eadcb7" class="box"/>
+  <text x="691" y="178" class="h">Shared scorer</text><text x="698" y="218" class="t">zᵢ = wᵀhᵢ + b</text><text x="699" y="263" class="s">one logit / option</text>
+  <rect x="920" y="82" width="160" height="282" rx="14" fill="#cadfdf" class="box"/>
+  <text x="956" y="121" class="h">Softmax</text><text x="944" y="154" class="s">NORMALIZED</text>
+  <text x="947" y="194" class="t">A  0.82</text><text x="947" y="228" class="t">B  0.11</text><text x="947" y="262" class="t">C  0.05</text><text x="947" y="296" class="t">Other  0.02</text>
+  <line x1="290" y1="222" x2="363" y2="222" class="line"/><line x1="580" y1="222" x2="653" y2="222" class="line"/><line x1="840" y1="222" x2="913" y2="222" class="line"/>
+  <text x="39" y="402" class="s">Probabilities are conditional on the complete state, question, and supplied option set.</text>
+</svg>
