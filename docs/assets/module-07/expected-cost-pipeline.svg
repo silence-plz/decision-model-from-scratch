@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="210" viewBox="0 0 1200 420" role="img" aria-labelledby="t d">
+<title id="t">Expected cost decision pipeline</title><desc id="d">Predicted outcome probabilities and action costs are combined to calculate expected cost, then the lowest cost action is chosen.</desc>
+<style>.h{font:700 30px system-ui;fill:#182833}.b{font:22px system-ui;fill:#334954}.s{font:18px system-ui;fill:#526873}.box{stroke:#60717c;stroke-width:3}</style>
+<rect width="1200" height="420" rx="24" fill="#f3f0e9"/><text x="50" y="62" class="h">From probability to action</text>
+<rect x="55" y="120" width="300" height="210" rx="18" fill="#dde8e5" class="box"/><text x="90" y="175" class="h">Model estimate</text><text x="90" y="225" class="b">P(violation) = 0.70</text><text x="90" y="270" class="s">P(legitimate) = 0.30</text>
+<path d="M370 225h90" stroke="#60717c" stroke-width="5"/><path d="m460 210 25 15-25 15" fill="#60717c"/>
+<rect x="490" y="120" width="300" height="210" rx="18" fill="#eadcb7" class="box"/><text x="525" y="175" class="h">Expected costs</text><text x="525" y="225" class="b">Block  30</text><text x="525" y="265" class="b">Allow  14</text><text x="525" y="305" class="b">Review  5</text>
+<path d="M805 225h90" stroke="#60717c" stroke-width="5"/><path d="m895 210 25 15-25 15" fill="#60717c"/>
+<rect x="930" y="120" width="220" height="210" rx="18" fill="#cadfdf" class="box"/><text x="960" y="175" class="h">Policy</text><text x="960" y="235" class="b">Choose</text><text x="960" y="280" class="h">Review</text><text x="50" y="380" class="s">Illustrative costs; a deployed policy needs validated probabilities and real cost estimates.</text></svg>
