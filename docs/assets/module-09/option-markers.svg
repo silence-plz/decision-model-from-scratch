@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="150" viewBox="0 0 900 300" role="img" aria-labelledby="t d">
+<title id="t">Input sequence with option markers</title><desc id="d">State and question are followed by three candidate options, each prefixed by a marker whose sequence position is recorded.</desc>
+<style>.bg{fill:#f3f0e9}.box{stroke:#60717c;stroke-width:2}.h{font:700 20px system-ui;fill:#182833}.s{font:15px system-ui;fill:#425660}.m{fill:#d9d8e8}.o{fill:#dde8e5}.a{stroke:#60717c;stroke-width:2;marker-end:url(#arr)}</style><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3z" fill="#60717c"/></marker></defs>
+<rect class="bg" width="900" height="300" rx="16"/><text x="32" y="42" class="h">One sequence, one recorded marker per candidate</text>
+<rect x="32" y="78" width="210" height="62" rx="10" class="box o"/><text x="52" y="104" class="h">State</text><text x="52" y="127" class="s">Product context</text>
+<rect x="270" y="78" width="210" height="62" rx="10" class="box o"/><text x="290" y="104" class="h">Question</text><text x="290" y="127" class="s">What is the brand?</text>
+<rect x="32" y="180" width="172" height="66" rx="10" class="box m"/><text x="52" y="207" class="h">[MASK] Nike</text><text x="52" y="230" class="s">record position 1</text>
+<rect x="230" y="180" width="190" height="66" rx="10" class="box m"/><text x="250" y="207" class="h">[MASK] Adidas</text><text x="250" y="230" class="s">record position 2</text>
+<rect x="446" y="180" width="172" height="66" rx="10" class="box m"/><text x="466" y="207" class="h">[MASK] Puma</text><text x="466" y="230" class="s">record position 3</text>
+<path d="M135 140 L120 170 M375 140 L330 170" class="a" fill="none"/><rect x="670" y="102" width="192" height="110" rx="10" class="box" fill="#eadcb7"/><text x="690" y="132" class="h">Tokenizer output</text><text x="690" y="162" class="s">input_ids [L]</text><text x="690" y="188" class="s">option_positions [1,2,3]</text></svg>
