@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="250" viewBox="0 0 900 375" role="img" aria-labelledby="t d">
+<title id="t">Illustrative risk coverage curve</title><desc id="d">An illustrative curve shows selective risk tending to rise as coverage expands.</desc>
+<style>.h{font:700 24px system-ui;fill:#182833}.s{font:18px system-ui;fill:#526873}</style><rect width="900" height="375" rx="20" fill="#f3f0e9"/><text x="45" y="48" class="h">Risk–coverage trade-off (illustrative)</text>
+<path d="M115 300V90M115 300H810" fill="none" stroke="#526873" stroke-width="3"/><path d="M130 270 C300 250 450 210 560 170 S730 95 790 70" fill="none" stroke="#548c8c" stroke-width="8" stroke-linecap="round"/>
+<text x="410" y="350" class="s">Coverage: fraction handled</text><text x="30" y="210" class="s" transform="rotate(-90 30 210)">Selective risk</text><text x="120" y="325" class="s">low</text><text x="755" y="325" class="s">high</text><text x="680" y="78" class="s">Higher risk</text><text x="120" y="115" class="s">Lower risk</text></svg>
