@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="250" viewBox="0 0 1120 500" role="img" aria-labelledby="title desc">
+  <title id="title">From category probabilities to cumulative thresholds</title>
+  <desc id="desc">A five-level probability distribution is accumulated into four informative probabilities that the relevance level is at most each threshold.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#60717c"/></marker>
+    <style>.h{font:700 22px system-ui,sans-serif;fill:#182833}.t{font:16px system-ui,sans-serif;fill:#425660}.s{font:14px system-ui,sans-serif;fill:#60717c}.box{stroke:#60717c;stroke-width:2}.ln{stroke:#60717c;stroke-width:2.5;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1120" height="500" rx="20" fill="#f3f0e9"/>
+  <text x="42" y="48" class="h">One ordered distribution becomes four threshold forecasts</text>
+  <rect x="42" y="86" width="380" height="346" rx="16" fill="#dde8e5" class="box"/>
+  <text x="68" y="126" class="h">Category probabilities</text><text x="68" y="154" class="s">p = [0.10, 0.20, 0.30, 0.30, 0.10]</text>
+  <text x="70" y="208" class="t">Probability mass</text><g class="t"><text x="150" y="310">1</text><text x="210" y="310">2</text><text x="270" y="310">3</text><text x="330" y="310">4</text><text x="390" y="310">5</text></g>
+  <g><rect x="142" y="250" width="34" height="30" fill="#548c8c"/><rect x="202" y="220" width="34" height="60" fill="#548c8c"/><rect x="262" y="190" width="34" height="90" fill="#548c8c"/><rect x="322" y="190" width="34" height="90" fill="#548c8c"/><rect x="382" y="250" width="34" height="30" fill="#548c8c"/></g>
+  <line x1="140" y1="281" x2="418" y2="281" stroke="#425660" stroke-width="2"/>
+  <text x="68" y="350" class="t">Observed level: 4</text><text x="68" y="386" class="s">One-hot: [0, 0, 0, 1, 0]</text>
+  <line x1="423" y1="258" x2="498" y2="258" class="ln"/>
+  <rect x="510" y="86" width="568" height="346" rx="16" fill="#d9d8e8" class="box"/>
+  <text x="538" y="126" class="h">Cumulative threshold forecasts</text>
+  <g class="t"><text x="540" y="180">Threshold event</text><text x="760" y="180">Fₖ</text><text x="860" y="180">Target Oₖ</text>
+  <text x="540" y="228">P(Y ≤ 1)</text><text x="760" y="228">0.10</text><text x="890" y="228">0</text>
+  <text x="540" y="276">P(Y ≤ 2)</text><text x="760" y="276">0.30</text><text x="890" y="276">0</text>
+  <text x="540" y="324">P(Y ≤ 3)</text><text x="760" y="324">0.60</text><text x="890" y="324">0</text>
+  <text x="540" y="372">P(Y ≤ 4)</text><text x="760" y="372">0.90</text><text x="890" y="372">1</text></g>
+  <text x="540" y="408" class="s">P(Y ≤ 5) = 1 for both, so it adds zero error.</text>
+  <text x="42" y="470" class="s">RPS averages squared error across the four informative threshold forecasts.</text>
+</svg>
