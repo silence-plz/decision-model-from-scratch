@@ -1,0 +1,5 @@
+AGENTS.md
+
+# Generated website output and dependencies
+site/node_modules/
+site/dist/
