@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="title desc">
+  <title id="title">Shared logit shift leaves softmax unchanged</title>
+  <desc id="desc">Three original logits of 3, 1, and 0 each receive a shift of 5. Their conditioned logits are 8, 6, and 5. Both sets have the same softmax distribution.</desc>
+  <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#577383"/></marker></defs>
+  <rect width="960" height="300" rx="18" fill="#f5f3ef"/>
+  <text x="40" y="42" fill="#26384a" font-family="Arial,sans-serif" font-size="22" font-weight="700">A shared shift cannot change the option distribution</text>
+  <rect x="42" y="79" width="220" height="157" rx="10" fill="#e7ebef" stroke="#657a8b"/>
+  <text x="62" y="111" fill="#26384a" font-family="Arial,sans-serif" font-size="17" font-weight="700">Original logits</text>
+  <text x="62" y="147" fill="#26384a" font-family="Arial,sans-serif" font-size="16">Nike 3</text><text x="62" y="180" fill="#26384a" font-family="Arial,sans-serif" font-size="16">Adidas 1</text><text x="62" y="213" fill="#26384a" font-family="Arial,sans-serif" font-size="16">Puma 0</text>
+  <path d="M262 157 H319" stroke="#577383" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="331" y="112" width="125" height="91" rx="10" fill="#e9dfc8" stroke="#9d8255"/>
+  <text x="350" y="146" fill="#26384a" font-family="Arial,sans-serif" font-size="17" font-weight="700">Add +5</text>
+  <text x="350" y="177" fill="#26384a" font-family="Arial,sans-serif" font-size="14">to each logit</text>
+  <path d="M456 157 H510" stroke="#577383" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="523" y="79" width="182" height="157" rx="10" fill="#d9e5e4" stroke="#557b79"/>
+  <text x="543" y="111" fill="#26384a" font-family="Arial,sans-serif" font-size="17" font-weight="700">New logits</text>
+  <text x="543" y="147" fill="#26384a" font-family="Arial,sans-serif" font-size="16">Nike 8</text><text x="543" y="180" fill="#26384a" font-family="Arial,sans-serif" font-size="16">Adidas 6</text><text x="543" y="213" fill="#26384a" font-family="Arial,sans-serif" font-size="16">Puma 5</text>
+  <path d="M705 157 H751" stroke="#577383" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="765" y="94" width="160" height="128" rx="10" fill="#e4e0ed" stroke="#827699"/>
+  <text x="783" y="127" fill="#26384a" font-family="Arial,sans-serif" font-size="17" font-weight="700">Same softmax</text>
+  <text x="783" y="157" fill="#26384a" font-family="Arial,sans-serif" font-size="15">84.38%</text>
+  <text x="783" y="183" fill="#26384a" font-family="Arial,sans-serif" font-size="15">11.42%</text>
+  <text x="783" y="209" fill="#26384a" font-family="Arial,sans-serif" font-size="15">4.20%</text>
+  <text x="40" y="270" fill="#516172" font-family="Arial,sans-serif" font-size="15">Softmax subtracts the shared offset through its denominator.</text>
+</svg>

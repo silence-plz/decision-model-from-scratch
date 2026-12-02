@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="310" viewBox="0 0 960 310" role="img" aria-labelledby="title desc">
+  <title id="title">Question type embedding lookup and broadcast</title>
+  <desc id="desc">A Score type ID selects one row from a three-row embedding table. The row is added to each of three option vectors, producing three conditioned vectors.</desc>
+  <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#577383"/></marker></defs>
+  <rect width="960" height="310" rx="18" fill="#f5f3ef"/>
+  <text x="40" y="40" fill="#26384a" font-family="Arial,sans-serif" font-size="22" font-weight="700">One type row conditions every option</text>
+  <rect x="40" y="82" width="132" height="68" rx="10" fill="#d9e5e4" stroke="#557b79"/>
+  <text x="58" y="107" fill="#26384a" font-family="Arial,sans-serif" font-size="15">Type ID</text><text x="58" y="132" fill="#26384a" font-family="Arial,sans-serif" font-size="18" font-weight="700">Score = 1</text>
+  <path d="M172 116 H228" stroke="#577383" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="242" y="74" width="185" height="124" rx="10" fill="#e4e0ed" stroke="#827699"/>
+  <text x="258" y="100" fill="#26384a" font-family="Arial,sans-serif" font-size="16" font-weight="700">Embedding table [3,D]</text>
+  <text x="258" y="128" fill="#5b6570" font-family="Arial,sans-serif" font-size="15">Choice row</text>
+  <rect x="251" y="138" width="167" height="25" rx="4" fill="#d2c7df"/>
+  <text x="258" y="156" fill="#26384a" font-family="Arial,sans-serif" font-size="15">Score row → e₁</text>
+  <text x="258" y="184" fill="#5b6570" font-family="Arial,sans-serif" font-size="15">Noul row</text>
+  <path d="M427 150 H489" stroke="#577383" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="503" y="113" width="153" height="76" rx="10" fill="#d9e5e4" stroke="#557b79"/>
+  <text x="519" y="141" fill="#26384a" font-family="Arial,sans-serif" font-size="16" font-weight="700">e₁ [1,D]</text>
+  <text x="519" y="168" fill="#26384a" font-family="Arial,sans-serif" font-size="14">broadcast over K</text>
+  <path d="M656 151 H707" stroke="#577383" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="720" y="70" width="200" height="164" rx="10" fill="#e7ebef" stroke="#657a8b"/>
+  <text x="738" y="98" fill="#26384a" font-family="Arial,sans-serif" font-size="16" font-weight="700">Conditioned [K,D]</text>
+  <text x="738" y="129" fill="#26384a" font-family="Arial,sans-serif" font-size="15">h₁ + e₁</text>
+  <text x="738" y="164" fill="#26384a" font-family="Arial,sans-serif" font-size="15">h₂ + e₁</text>
+  <text x="738" y="199" fill="#26384a" font-family="Arial,sans-serif" font-size="15">h₃ + e₁</text>
+  <text x="40" y="274" fill="#516172" font-family="Arial,sans-serif" font-size="15">For a batch: [B] → [B,D] → [B,1,D] + [B,K,D] → [B,K,D]</text>
+</svg>
