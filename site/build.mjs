@@ -39,37 +39,42 @@ const phases = [
   {
     number: '01', title: 'Mathematical foundations', range: 'Modules 01–07',
     description: 'Build the probability and decision theory needed to reason about confidence, calibration, utility, and abstention.',
-    topics: ['Decision mathematics', 'Accuracy vs confidence', 'Cross-entropy and KL divergence', 'Probability calibration', 'Proper scoring rules', 'Ordinal predictions', 'Decision theory'],
   },
   {
     number: '02', title: 'Build the architecture', range: 'Modules 08–15',
     description: 'Turn a pretrained ModernBERT encoder into a variable-option decision model, one tensor shape at a time.',
-    topics: ['ModernBERT internals', 'Input representation', 'Dynamic option markers', 'Question-type embeddings', 'Decision Transformer', 'Shared scoring head', 'Act / Escalate head', 'Complete forward pass'],
   },
   {
     number: '03', title: 'Data and supervised training', range: 'Modules 16–21',
     description: 'Design decision data, distill teacher distributions, and establish a strong supervised baseline before RL.',
-    topics: ['Dataset design', 'Synthetic data generation', 'Soft-label distillation', 'Dataset pipeline', 'Supervised training', 'Training engineering'],
   },
   {
     number: '04', title: 'RL for calibrated decisions', range: 'Modules 22–29',
     description: 'Derive RLCD from first principles and test whether reinforcement learning improves calibrated decisions.',
-    topics: ['RL fundamentals', 'REINFORCE', 'Gaussian exploration', 'Proper-score rewards', 'Group-relative advantages', 'Complete RLCD loss', 'RLCD training loop', 'Loss ablations'],
   },
   {
     number: '05', title: 'Evaluation and research', range: 'Modules 30–34',
     description: 'Measure decision quality and systems cost, probe generalization, and reproduce the evidence behind the field.',
-    topics: ['Decision evaluation', 'Generalization', 'Architecture ablations', 'Inference optimization', 'Paper reproduction'],
   },
   {
     number: '06', title: 'Multimodal decisions', range: 'Modules 35–36',
     description: 'Extend the system with vision and build the final e-commerce decision model.',
-    topics: ['Vision-language decision architecture', 'E-commerce decision model'],
   },
 ];
 const sourceText = (value) => Array.isArray(value) ? value.join('') : value ?? '';
 const prefix = (route) => '../'.repeat(route.split('/').filter(Boolean).length);
 const topicTitle = (title) => title.replace(/^Module\s+\d+\s*[—–:-]\s*/i, '');
+function chapterSummary(source) {
+  const paragraph = md.parse(source, {}).find((token) => token.type === 'inline'
+    && token.content.length > 70
+    && !/Decision Models from Scratch\s*·\s*Module\s+\d+/i.test(token.content)
+    && !/We have completed the mathematical foundations/i.test(token.content));
+  return (paragraph?.content ?? '')
+    .replace(/!?\[([^\]]*)\]\([^)]+\)/g, '$1')
+    .replace(/[*_`~]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 async function write(file, content) {
   await mkdir(new URL(`${dirname(file)}/`, dist), { recursive: true });
@@ -188,6 +193,7 @@ for (const chapter of chapters) {
     ...rendered,
     number: chapter.slug.split('-')[0],
     title: topicTitle(heading?.title ?? chapter.slug),
+    summary: chapterSummary(source),
     notebook: notebooks.has(`${chapter.slug}.ipynb`) ? `${chapter.slug}.ipynb` : null,
   });
   localLinks.push(...rendered.links);
@@ -243,15 +249,15 @@ for (const name of [...notebooks].sort()) {
 }
 
 const firstChapter = chapters[0];
-const cards = chapters.map((chapter) => `<li class="module-card" data-module data-search="${escapeHtml(`Module ${chapter.number} ${chapter.title} ${chapter.headings.map(({ title }) => title).join(' ')}`)}">
-  <a class="card-chapter" href="${chapter.route}"><span class="module-number">Module ${chapter.number}</span>
-  <h3>${escapeHtml(chapter.title)}</h3></a>
-  ${chapter.notebook ? `<a class="lab-link" href="${routes.get(`notebooks/${chapter.notebook}`)}" aria-label="Notebook for ${escapeHtml(chapter.title)}">Open notebook</a>` : ''}
+const cards = chapters.map((chapter) => `<li class="module-card" data-module data-search="${escapeHtml(`Module ${chapter.number} ${chapter.title} ${chapter.summary} ${chapter.headings.map(({ title }) => title).join(' ')}`)}">
+  <a class="card-chapter" href="${chapter.route}"><span class="module-number">MODULE ${chapter.number}</span>
+  <h3>${escapeHtml(chapter.title)}</h3><p class="chapter-summary">${escapeHtml(chapter.summary)}</p>
+  <span class="read-chapter">Read chapter</span></a>
+  ${chapter.notebook ? `<a class="lab-link" href="${routes.get(`notebooks/${chapter.notebook}`)}" aria-label="Open companion notebook for ${escapeHtml(chapter.title)}"><span>Companion notebook</span><span class="notebook-availability">Hands-on lab</span></a>` : ''}
 </li>`).join('');
 const roadmap = phases.map((phase) => `<article class="phase-card">
   <div class="phase-heading"><span>Phase ${phase.number}</span><small>${phase.range}</small></div>
   <h3>${phase.title}</h3><p>${phase.description}</p>
-  <ul>${phase.topics.map((topic) => `<li>${topic}</li>`).join('')}</ul>
 </article>`).join('');
 await write('index.html', layout(`${brand} from Scratch`, '', `<div class="home">
   <section class="hero"><div class="hero-copy">
@@ -276,9 +282,11 @@ await write('index.html', layout(`${brand} from Scratch`, '', `<div class="home"
   <section class="research"><div><p class="eyebrow">The central experiment</p><h2>Does RLCD actually help?</h2><p>We will hold architecture and data constant, change the training objective, and report null results as honestly as wins.</p></div>
     <div class="variant-grid"><span><b>A</b>Cross-entropy</span><span><b>B</b>Proper scoring loss</span><span><b>C</b>Complete RLCD</span><span><b>D</b>RLCD + distillation</span></div>
   </section>
-  <section id="modules" class="library"><div class="section-top"><div><p class="eyebrow eyebrow-dark">Available now</p><h2>Published chapters</h2></div>
-    <label class="search" hidden><span class="visually-hidden">Search chapters</span><input type="search" placeholder="Search chapters" autocomplete="off" aria-keyshortcuts="/"><kbd aria-hidden="true">/</kbd></label></div>
-    <p class="section-copy">This library is generated from the repository. It updates automatically as each source Markdown module is completed.</p>
+  <section id="modules" class="library module-index"><div class="section-top module-index-top"><div class="module-index-intro"><p class="eyebrow eyebrow-dark">Available now</p><h2>Published chapters</h2>
+    <p class="section-copy">Start with the foundations, then follow the sequence into decision theory and model architecture. Search by topic whenever you need to jump to a specific idea.</p>
+    ${firstChapter ? `<a class="start-course" href="${firstChapter.route}">Start with Module ${firstChapter.number}</a>` : ''}</div>
+    <div class="module-index-tools"><span class="chapter-count"><strong>${chapters.length}</strong> of 36 modules published</span>
+    <label class="search" hidden><span class="visually-hidden">Search published chapters by title or topic</span><input type="search" placeholder="Search chapters and topics" autocomplete="off" aria-keyshortcuts="/"><kbd aria-hidden="true">/</kbd></label></div></div>
     <p class="search-empty" hidden role="status">No chapters match your search.</p><ol class="module-grid">${cards}</ol>
   </section>
   <section id="notebooks" class="library"><div class="section-top"><div><p class="eyebrow eyebrow-dark">Run the ideas</p><h2>Notebooks</h2></div></div>
