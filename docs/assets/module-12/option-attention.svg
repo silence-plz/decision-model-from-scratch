@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="350" viewBox="0 0 940 350" role="img" aria-labelledby="title desc">
+  <title id="title">Option attention with padded keys</title>
+  <desc id="desc">Three valid query rows attend to three valid key columns. A fourth padded key column is blocked, and the padded query row is discarded after attention.</desc>
+  <rect width="940" height="350" rx="18" fill="#f5f3ef"/>
+  <text x="36" y="42" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#27384a">Valid options can attend to valid options</text>
+  <text x="250" y="89" font-family="Arial,sans-serif" font-size="16" fill="#475968">Key options →</text>
+  <text x="257" y="122" font-family="Arial,sans-serif" font-size="16" fill="#27384a">A</text>
+  <text x="325" y="122" font-family="Arial,sans-serif" font-size="16" fill="#27384a">B</text>
+  <text x="393" y="122" font-family="Arial,sans-serif" font-size="16" fill="#27384a">C</text>
+  <text x="453" y="122" font-family="Arial,sans-serif" font-size="16" fill="#27384a">PAD</text>
+  <text x="60" y="157" font-family="Arial,sans-serif" font-size="16" fill="#475968">Query A</text>
+  <text x="60" y="201" font-family="Arial,sans-serif" font-size="16" fill="#475968">Query B</text>
+  <text x="60" y="245" font-family="Arial,sans-serif" font-size="16" fill="#475968">Query C</text>
+  <text x="60" y="289" font-family="Arial,sans-serif" font-size="16" fill="#475968">Query PAD</text>
+  <g fill="#d9e5e4" stroke="#7ca09c"><rect x="230" y="132" width="55" height="36" rx="5"/><rect x="298" y="132" width="55" height="36" rx="5"/><rect x="366" y="132" width="55" height="36" rx="5"/><rect x="230" y="176" width="55" height="36" rx="5"/><rect x="298" y="176" width="55" height="36" rx="5"/><rect x="366" y="176" width="55" height="36" rx="5"/><rect x="230" y="220" width="55" height="36" rx="5"/><rect x="298" y="220" width="55" height="36" rx="5"/><rect x="366" y="220" width="55" height="36" rx="5"/></g>
+  <g fill="#e6e4e1" stroke="#aaa8a3"><rect x="434" y="132" width="70" height="36" rx="5"/><rect x="434" y="176" width="70" height="36" rx="5"/><rect x="434" y="220" width="70" height="36" rx="5"/><rect x="230" y="264" width="55" height="36" rx="5"/><rect x="298" y="264" width="55" height="36" rx="5"/><rect x="366" y="264" width="55" height="36" rx="5"/><rect x="434" y="264" width="70" height="36" rx="5"/></g>
+  <g font-family="Arial,sans-serif" font-size="15" fill="#27384a"><text x="247" y="156">✓</text><text x="315" y="156">✓</text><text x="383" y="156">✓</text><text x="247" y="200">✓</text><text x="315" y="200">✓</text><text x="383" y="200">✓</text><text x="247" y="244">✓</text><text x="315" y="244">✓</text><text x="383" y="244">✓</text><text x="455" y="156">×</text><text x="455" y="200">×</text><text x="455" y="244">×</text></g>
+  <rect x="590" y="116" width="292" height="171" rx="11" fill="#e4dfed" stroke="#827699"/>
+  <text x="612" y="149" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#27384a">Two mask duties</text>
+  <text x="612" y="184" font-family="Arial,sans-serif" font-size="15" fill="#475968">1. Block padded key columns</text>
+  <text x="612" y="218" font-family="Arial,sans-serif" font-size="15" fill="#475968">2. Zero padded query outputs</text>
+  <text x="612" y="252" font-family="Arial,sans-serif" font-size="14" fill="#475968">Final padded logits → −∞</text>
+</svg>

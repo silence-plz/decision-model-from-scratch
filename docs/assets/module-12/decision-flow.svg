@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" role="img" aria-labelledby="title desc">
+  <title id="title">Decision transformer data flow</title>
+  <desc id="desc">Input text tokens pass through a backbone. Marker positions are gathered into option vectors. Two option attention and feed-forward blocks refine the options. A shared scorer produces one logit per valid option.</desc>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#536b78"/></marker></defs>
+  <rect width="1000" height="330" rx="18" fill="#f5f3ef"/>
+  <text x="36" y="42" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#27384a">From text tokens to option interactions</text>
+  <rect x="36" y="91" width="178" height="150" rx="12" fill="#e2e8ec" stroke="#6d8190"/>
+  <text x="54" y="124" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#27384a">Text backbone</text>
+  <text x="54" y="154" font-family="Arial,sans-serif" font-size="15" fill="#475968">State + question</text>
+  <text x="54" y="181" font-family="Arial,sans-serif" font-size="15" fill="#475968">+ option text</text>
+  <text x="54" y="216" font-family="Arial,sans-serif" font-size="14" fill="#475968">[B,L,D]</text>
+  <path d="M214 166 H260" stroke="#536b78" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="273" y="91" width="169" height="150" rx="12" fill="#d9e5e4" stroke="#557b79"/>
+  <text x="291" y="124" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#27384a">Gather markers</text>
+  <text x="291" y="159" font-family="Arial,sans-serif" font-size="15" fill="#475968">One vector</text>
+  <text x="291" y="186" font-family="Arial,sans-serif" font-size="15" fill="#475968">per option</text>
+  <text x="291" y="216" font-family="Arial,sans-serif" font-size="14" fill="#475968">[B,K,D]</text>
+  <path d="M442 166 H488" stroke="#536b78" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="501" y="91" width="215" height="150" rx="12" fill="#e4dfed" stroke="#827699"/>
+  <text x="519" y="124" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#27384a">Decision blocks ×2</text>
+  <text x="519" y="159" font-family="Arial,sans-serif" font-size="15" fill="#475968">Option attention</text>
+  <text x="519" y="186" font-family="Arial,sans-serif" font-size="15" fill="#475968">+ FFN + residuals</text>
+  <text x="519" y="216" font-family="Arial,sans-serif" font-size="14" fill="#475968">[B,K,D]</text>
+  <path d="M716 166 H762" stroke="#536b78" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="775" y="91" width="189" height="150" rx="12" fill="#e9dfc8" stroke="#9d8255"/>
+  <text x="793" y="124" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#27384a">Shared scorer</text>
+  <text x="793" y="159" font-family="Arial,sans-serif" font-size="15" fill="#475968">Mask padded logits</text>
+  <text x="793" y="186" font-family="Arial,sans-serif" font-size="15" fill="#475968">then softmax</text>
+  <text x="793" y="216" font-family="Arial,sans-serif" font-size="14" fill="#475968">[B,K]</text>
+  <text x="36" y="288" font-family="Arial,sans-serif" font-size="16" fill="#475968">L = input token count · K = option count · D = hidden width</text>
+</svg>
