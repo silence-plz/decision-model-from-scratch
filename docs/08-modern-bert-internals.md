@@ -1,4 +1,4 @@
-# **Module 08 — ModernBERT Architecture & Internals**
+# Module 08 — ModernBERT Architecture & Internals
 
 *Decision Models from Scratch · Module 8 of 36 · Phase 2: Architecture*
 
@@ -11,36 +11,6 @@ Today, we'll understand ModernBERT's architecture, inspect its actual components
 ## **1. Where are we going?**
 
 This is the architecture we are gradually going to implement over the next eight modules.
-
-**State + Question + Options**
-
-Tokenized input
-
-**Pretrained ModernBERT**
-
-Module 08 — Today's focusContextual token representations
-
-Question-type embeddings
-
-Module 11
-
-Additional decision Transformer layers
-
-Module 12
-
-**Option scoring head**
-
-Module 13
-
-[0.7, 0.2, 0.1]
-
-**Act/Escalate head**
-
-Module 14
-
-Act: 92%
-
-Our proposed Laya-style architecture.
 
 ![Proposed decision-model stack, with ModernBERT providing contextual token representations before task-specific heads are added.](assets/module-08/proposed-decision-architecture.png)
 
@@ -102,11 +72,7 @@ A decoder can also be used as a non-generative decision model by reading its log
 
 ModernBERT was introduced in December 2024 by Answer.AI, LightOn and collaborators. It was pretrained on approximately 2 trillion tokens of English text and code.
 
-It modernizes the original BERT architecture using techniques that were developed for newer Transformer models.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://huggingface.co\&sz=32)
-
-Hugging Face+1
+It modernizes BERT with architectural changes for efficient long-context encoding. The figures below describe the published model family; confirm the exact configuration from the checkpoint you load.
 
 
 
@@ -124,11 +90,7 @@ Hugging Face+1
 | Normalization     | Post-Norm | Pre-Norm        | Pre-Norm         |
 | Attention         | Global    | Local + Global  | Local + Global   |
 
-\*Original uncased BERT-base vocabulary. ModernBERT specifications from the published architecture table.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://openreview.net\&sz=32)
-
-OpenReview+1
+\*Original uncased BERT-base vocabulary. ModernBERT specifications are checkpoint-specific; the table summarizes the published base and large configurations.
 
 For our experiments, we'll start with **ModernBERT-base (149M)** because it is much easier to train on an NVIDIA T4.
 
@@ -148,7 +110,7 @@ Mathematically, a typical block looks like:
 
 The most important observation is that the input and output shapes remain the same.
 
-```
+```text
 Input:    [B, L, 768]
 Layer 1:  [B, L, 768]
 Layer 2:  [B, L, 768]
@@ -168,99 +130,22 @@ If we have 8192 tokens, each token can attend to all 8192 tokens. This becomes c
 
 ModernBERT instead alternates global attention with local attention.
 
-### **Attention pattern across 22 layers**
+### Attention pattern across 22 layers
 
 ![ModernBERT-base alternates one global-attention layer with two local-attention layers across its 22 blocks.](assets/module-08/modernbert-attention-pattern.png)
 
 *Figure 3. The base model's attention schedule; the local-attention window and implementation details should be checked against the checkpoint configuration used in an experiment.*
 
-Layer 1
-
-Global
-
-Layer 2
-
-Local
-
-Layer 3
-
-Local
-
-Layer 4
-
-Global
-
-Layer 5
-
-Local
-
-Layer 6
-
-Local
-
-Layer 7
-
-Global
-
-Layer 8
-
-Local
-
-Layer 9
-
-Local
-
-Layer 10
-
-Global
-
-Layer 11
-
-Local
-
-Layer 12
-
-Local
-
-Layer 13
-
-Global
-
-Layer 14
-
-Local
-
-Layer 15
-
-Local
-
-Layer 16
-
-Global
-
-Layer 17
-
-Local
-
-Layer 18
-
-Local
-
-Layer 19
-
-Global
-
-Layer 20
-
-Local
-
-Layer 21
-
-Local
-
-Layer 22
-
-Global
+| Layer | Attention | Layer | Attention | Layer | Attention |
+| ---: | --- | ---: | --- | ---: | --- |
+| 1 | Global | 9 | Local | 17 | Local |
+| 2 | Local | 10 | Global | 18 | Local |
+| 3 | Local | 11 | Local | 19 | Global |
+| 4 | Global | 12 | Local | 20 | Local |
+| 5 | Local | 13 | Global | 21 | Local |
+| 6 | Local | 14 | Local | 22 | Global |
+| 7 | Global | 15 | Local | | |
+| 8 | Local | 16 | Global | | |
 
 **Global attention**
 
@@ -270,7 +155,7 @@ Every token sees the entire input.
 
 Every token sees nearby tokens in both directions.
 
-ModernBERT uses a local window configuration of 128 and applies global attention every third layer, starting from the first layer.
+ModernBERT alternates global attention every third layer (starting at layer 1) with local attention. The meaning of the configured local window is implementation-specific; check the loaded checkpoint configuration rather than treating 128 as a universal radius.
 
 ### **Why does this make sense?**
 
@@ -369,43 +254,44 @@ The difference is primarily the activation function.
 
 \\[ \operatorname{GeGLU}(x) =\operatorname{GELU}(W_gx)\odot W_vx \\]
 
-Let's understand the tensor shapes for ModernBERT-base.
+The two forms differ in their gate activation: SiLU for SwiGLU and GELU for GeGLU. For ModernBERT-base, the hidden width is 768 and the gated intermediate width is 1152. The input projection produces both branches at once, so its output width is $2\\times1152=2304$.
 
-Input\
-**[B, L, 768]**
+| Step | Operation | Shape |
+| --- | --- | --- |
+| Input | Hidden states | $[B,L,768]$ |
+| Project | Linear $768\\to2304$ | $[B,L,2304]$ |
+| Split | Gate branch and value branch | two tensors of shape $[B,L,1152]$ |
+| Activate | GELU on gate; identity on value | each $[B,L,1152]$ |
+| Multiply | Element-wise gate × value | $[B,L,1152]$ |
+| Project back | Linear $1152\\to768$ | $[B,L,768]$ |
 
-Linear(768, 2304)\
-**[B, L, 2304]**
-
-Split into two equal parts
-
-Gate\
-[B, L, 1152]
-
-**GELU**
-
-Value\
-[B, L, 1152]
-
-**Identity**
-
-**Element-wise multiplication**
-
-[B, L, 1152]
-
-Linear(1152, 768)\
-**[B, L, 768]**
+The sequence and batch dimensions stay fixed. Only the final feature dimension expands, splits, and contracts.
 
 Here is a simplified implementation from scratch.
 
-```
-import torchimport torch.nn as nnimport torch.nn.functional as Fclass GeGLU(nn.Module):    def __init__(self, hidden_dim=768, intermediate_dim=1152):        super().__init__()        self.Wi = nn.Linear(            hidden_dim,            2 * intermediate_dim,            bias=False        )        self.Wo = nn.Linear(            intermediate_dim,            hidden_dim,            bias=False        )    def forward(self, x):        gate, value = self.Wi(x).chunk(2, dim=-1)        hidden = F.gelu(gate) * value        return self.Wo(hidden)
+```python
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+class GeGLU(nn.Module):
+    def __init__(self, hidden_dim=768, intermediate_dim=1152):
+        super().__init__()
+        self.input_projection = nn.Linear(hidden_dim, 2 * intermediate_dim, bias=False)
+        self.output_projection = nn.Linear(intermediate_dim, hidden_dim, bias=False)
+
+    def forward(self, x):
+        gate, value = self.input_projection(x).chunk(2, dim=-1)
+        return self.output_projection(F.gelu(gate) * value)
 ```
 
 Test it:
 
-```
-mlp = GeGLU()x = torch.randn(4, 128, 768)output = mlp(x)print(output.shape)
+```python
+mlp = GeGLU()
+x = torch.randn(4, 128, 768)
+output = mlp(x)
+print(output.shape)
 ```
 
 Expected:
@@ -481,15 +367,7 @@ ModernBERT's optimized execution path can remove padding tokens, process only re
 
 This is similar in spirit to the packed-token execution techniques we studied in vLLM, although the actual workloads and kernels differ.
 
-ModernBERT supports FlashAttention and unpadding optimizations.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://huggingface.co\&sz=32)
-
-Hugging Face+1
-
-
-
-**Important for your T4 setup:** Standard FlashAttention-2 CUDA kernels target newer GPU architectures. We'll use PyTorch SDPA as our initial attention backend rather than requiring FlashAttention-2.
+ModernBERT implementations can use optimized attention and unpadding paths. The available backend depends on the installed library, CUDA build, and GPU. For a portable starting point, request PyTorch SDPA and verify that the selected backend runs on your machine.
 
 # **Practical implementation**
 
@@ -499,7 +377,7 @@ Now let's stop discussing the architecture and actually load it.
 
 Install the necessary libraries.
 
-```
+```bash
 %pip install -U "transformers>=4.48,<5" accelerate safetensors
 ```
 
@@ -738,8 +616,28 @@ Do not interpret higher or lower cosine similarity here as a direct relevance sc
 
 Since we're building this on Lightning AI, let's also understand the inference characteristics of the backbone.
 
-```
-import timeif device == "cuda":    model = model.half()    for seq_len in [128, 256, 512, 1024]:        ids = torch.randint(            0,            config.vocab_size,            (8, seq_len),            device=device        )        mask = torch.ones_like(ids)        torch.cuda.reset_peak_memory_stats()        with torch.inference_mode():            # Warmup            for _ in range(5):                model(                    input_ids=ids,                    attention_mask=mask                )            torch.cuda.synchronize()            start = time.perf_counter()            for _ in range(20):                model(                    input_ids=ids,                    attention_mask=mask
+```python
+import time
+
+if device == "cuda":
+    model = model.half()
+    for seq_len in [128, 256, 512, 1024]:
+        ids = torch.randint(0, config.vocab_size, (8, seq_len), device=device)
+        mask = torch.ones_like(ids)
+        torch.cuda.reset_peak_memory_stats()
+        with torch.inference_mode():
+            for _ in range(5):
+                model(input_ids=ids, attention_mask=mask)
+            torch.cuda.synchronize()
+            start = time.perf_counter()
+            for _ in range(20):
+                model(input_ids=ids, attention_mask=mask)
+            torch.cuda.synchronize()
+        elapsed_ms = 1000 * (time.perf_counter() - start) / 20
+        peak_mb = torch.cuda.max_memory_allocated() / 1024**2
+        print(f"L={seq_len:4d}: {elapsed_ms:.2f} ms/batch, {peak_mb:.0f} MiB peak")
+else:
+    print("CUDA unavailable; skip GPU latency and memory measurements.")
 ```
 
 ### **Theoretical weight memory**
