@@ -34,9 +34,9 @@ This uses the educational architecture in the chapters. It does not claim to rep
 From the repository root:
 
 ```sh
-make setup
-make train
-make dashboard
+make -C chun setup
+make -C chun train
+make -C chun dashboard
 ```
 
 The default checkpoint is `answerdotai/ModernBERT-base`; the first run downloads its weights. Use `--fine-tune` to update the encoder as well as the new layers. The default freezes the encoder and trains the question-type embedding, decision Transformer, and scorer. `--max-length` defaults to 128 for the synthetic task; `encode_example` raises if a complete question and its options do not fit. Training logs scalars to TensorBoard through PyTorch; the TensorFlow package is not required.
@@ -46,7 +46,7 @@ Each run creates a unique directory under `runs/chun/` with TensorBoard events, 
 For task data, supply separate labeled JSONL files. A validation split gives a held-out curve during training; calibration fits temperature after training; test is used once at the end:
 
 ```sh
-make train TRAIN_ARGS="--train-jsonl /path/to/train.jsonl \
+make -C chun train TRAIN_ARGS="--train-jsonl /path/to/train.jsonl \
   --validation-jsonl /path/to/validation.jsonl \
   --calibration-jsonl /path/to/calibration.jsonl \
   --test-jsonl /path/to/test.jsonl"
