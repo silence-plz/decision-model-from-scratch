@@ -32,3 +32,20 @@ def diagnostics(probabilities: list[list[float]], labels: list[int], bins: int =
             ece += abs(conf_sum / count - hit_sum / count) * count / n
     return {"accuracy": correct / n, "nll": nll / n,
             "brier_sum": brier / n, "top_label_ece": ece}
+
+
+def ranked_probability_score(probabilities: list[float], label: int) -> float:
+    """Normalized RPS for one ordered categorical prediction."""
+    if len(probabilities) < 2 or not 0 <= label < len(probabilities):
+        raise ValueError("RPS needs at least two ordered options and a valid label")
+    if any(p < 0 or not math.isfinite(p) for p in probabilities):
+        raise ValueError("Invalid probability")
+    if not math.isclose(sum(probabilities), 1.0, abs_tol=1e-6):
+        raise ValueError("Probabilities must sum to one")
+    cumulative = 0.0
+    squared = 0.0
+    for index, probability in enumerate(probabilities[:-1]):
+        cumulative += probability
+        observed = float(label <= index)
+        squared += (cumulative - observed) ** 2
+    return squared / (len(probabilities) - 1)

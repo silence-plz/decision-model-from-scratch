@@ -1,0 +1,4 @@
+torch>=2.2
+transformers>=4.48
+tensorboard>=2.16
+safetensors>=0.4

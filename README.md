@@ -2,6 +2,8 @@
 
 A visual, module-by-module course on building decision models that turn a state and an explicit question schema into typed, probabilistic judgments.
 
+The runnable Chun model lives in [chun/](chun/README.md). See [commands.md](commands.md) for setup, training, TensorBoard monitoring, smoke runs, and inference.
+
 The course website is generated from the Markdown chapters in `docs/` and companion notebooks in `notebooks/`. It includes chapter navigation, searchable module cards, rendered notebook previews, KaTeX equations, and syntax-highlighted code.
 
 ## Build and preview the website

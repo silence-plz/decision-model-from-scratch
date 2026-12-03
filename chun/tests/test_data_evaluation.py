@@ -2,7 +2,9 @@ import math
 import unittest
 
 from chun.data import DecisionExample, encode_example
-from chun.evaluation import choose_action, diagnostics, fit_temperature, softmax
+from chun.evaluation import (choose_action, diagnostics, fit_temperature,
+                             ranked_probability_score, softmax)
+from chun.training.synthetic import make_splits
 
 
 class TinyTokenizer:
@@ -48,6 +50,15 @@ class DataAndEvaluationTests(unittest.TestCase):
                                        error_cost=1, review_cost=0.1)["action"], "review")
         self.assertEqual(choose_action([0.05, 0.95], ["A", "Other"],
                                        error_cost=1, review_cost=0.1)["action"], "review")
+
+    def test_ordinal_metric_and_split_isolation(self):
+        self.assertAlmostEqual(ranked_probability_score([0.5, 0.5, 0.0], 1), 0.125)
+        splits = make_splits()
+        self.assertEqual([len(split) for split in splits], [320, 80, 80, 80])
+        states = [set(example.state for example in split) for split in splits]
+        for left in range(len(states)):
+            for right in range(left + 1, len(states)):
+                self.assertFalse(states[left] & states[right])
 
 
 if __name__ == "__main__":

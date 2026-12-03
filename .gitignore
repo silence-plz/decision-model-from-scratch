@@ -3,3 +3,10 @@ AGENTS.md
 # Generated website output and dependencies
 site/node_modules/
 site/dist/
+
+# Local Python environment, experiment logs, and model artifacts
+.venv/
+__pycache__/
+*.pyc
+runs/chun/
+artifacts/chun/

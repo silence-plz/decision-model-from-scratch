@@ -14,7 +14,7 @@
 | `inference/` | Load a saved artifact and predict |
 | `smoke_fp.py` | One real-model forward-pass check |
 
-The short `train.py` and `predict.py` files preserve their command-line entry points.
+The short `train.py` and `predict.py` files preserve their command-line entry points. See [commands.md](../commands.md) for setup, training, dashboard, and inference commands.
 
 ## Architecture
 
@@ -31,25 +31,25 @@ This uses the educational architecture in the chapters. It does not claim to rep
 
 ## Install and run
 
-From the repository root, install a compatible PyTorch build for your machine and then:
+From the repository root:
 
 ```sh
-python -m pip install "transformers>=4.48,<5" safetensors
-python -m chun.train --epochs 3 --output-dir /tmp/chun-demo
+make setup
+make train
+make dashboard
 ```
 
-The default checkpoint is `answerdotai/ModernBERT-base`; the first run downloads its weights. Use `--fine-tune` to update the encoder as well as the new layers. The default freezes the encoder and trains the question-type embedding, decision Transformer, and scorer. `--max-length` defaults to 128 for the synthetic task; `encode_example` raises if a complete question and its options do not fit.
+The default checkpoint is `answerdotai/ModernBERT-base`; the first run downloads its weights. Use `--fine-tune` to update the encoder as well as the new layers. The default freezes the encoder and trains the question-type embedding, decision Transformer, and scorer. `--max-length` defaults to 128 for the synthetic task; `encode_example` raises if a complete question and its options do not fit. Training logs scalars to TensorBoard through PyTorch; the TensorFlow package is not required.
 
-`--output-dir` saves `chun.pt`, `metadata.json`, and the matching tokenizer/backbone configuration. The example writes outside the repository because trained weights do not belong in source control. This directory is a local inference artifact; it does not need to download the backbone again when loaded.
+Each run creates a unique directory under `runs/chun/` with TensorBoard events, `config.json`, and an `artifact/` containing `chun.pt`, `metadata.json`, and the matching tokenizer/backbone configuration. The run directory is ignored by Git. Use `--output-dir` to save the inference artifact elsewhere.
 
-For task data, supply three separate, labeled JSONL files:
+For task data, supply separate labeled JSONL files. A validation split gives a held-out curve during training; calibration fits temperature after training; test is used once at the end:
 
 ```sh
-python -m chun.train \
-  --train-jsonl /path/to/train.jsonl \
+make train TRAIN_ARGS="--train-jsonl /path/to/train.jsonl \
+  --validation-jsonl /path/to/validation.jsonl \
   --calibration-jsonl /path/to/calibration.jsonl \
-  --test-jsonl /path/to/test.jsonl \
-  --output-dir /path/to/chun-model
+  --test-jsonl /path/to/test.jsonl"
 ```
 
 Each line has the `DecisionExample` fields. `label` is the **local index** into that line's options. Keep Score options in ordinal order, and keep examples derived from the same underlying item in only one split. Example:
@@ -58,7 +58,7 @@ Each line has the `DecisionExample` fields. `label` is the **local index** into 
 {"state":"Red Nike shoes","question":"What is the brand?","options":["Adidas","Nike","Other"],"question_type":"choice","label":1}
 ```
 
-`make_splits` separates underlying product combinations into training, calibration, and test groups. The trainer fits one temperature on calibration logits and reports raw and calibrated accuracy, negative log likelihood, summed Brier loss, and top-label ECE on the separate test set. These are measured when you run it; no result is assumed here.
+`make_splits` separates underlying product combinations into training, validation, calibration, and test groups. The dashboard records optimization, validation, calibration, and final test metrics. These are measured when you run it; no result is assumed here.
 
 ## Run inference
 
@@ -105,7 +105,7 @@ python -m chun.smoke_fp --model-dir /path/to/chun-model
 
 Pass `--input request.json` to trace your own example or an array of examples. The script is a forward-pass debugger; its printed probabilities should only be interpreted as trained forecasts when a suitable model artifact is loaded and evaluated.
 
-For a closed candidate set that may omit the answer, include `Other` or escalate. `choose_action` in `evaluation.py` provides a simple expected-cost review rule; its costs and review assumptions must be chosen for the actual task using held-out data. High-impact decisions also need deterministic policy checks and human review outside this model.
+For a closed candidate set that may omit the answer, include `Other` or escalate. `choose_action` in `evaluation/policy.py` provides a simple expected-cost review rule; its costs and review assumptions must be chosen for the actual task using held-out data. High-impact decisions also need deterministic policy checks and human review outside this model.
 
 ## What is implemented
 
