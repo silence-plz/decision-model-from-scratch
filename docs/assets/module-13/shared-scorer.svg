@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="196" viewBox="0 0 980 320" role="img" aria-labelledby="title desc">
+  <title id="title">Shared option scoring head</title>
+  <desc id="desc">Three contextual vectors of width D enter the same scoring function and each produce one logit; the resulting batch has shape B by K.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#607987"/></marker>
+  </defs>
+  <rect width="980" height="320" rx="18" fill="#f5f3ee"/>
+  <text x="40" y="39" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#223441">Contextual options [B,K,D]</text>
+  <text x="710" y="39" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#223441">Logits [B,K]</text>
+  <g font-family="Arial,sans-serif" font-size="18" fill="#223441">
+    <rect x="42" y="69" width="216" height="56" rx="9" fill="#dce8e6" stroke="#739795"/><text x="62" y="104">Option A vector [D]</text>
+    <rect x="42" y="145" width="216" height="56" rx="9" fill="#dce8e6" stroke="#739795"/><text x="62" y="180">Option B vector [D]</text>
+    <rect x="42" y="221" width="216" height="56" rx="9" fill="#dce8e6" stroke="#739795"/><text x="62" y="256">Option C vector [D]</text>
+    <rect x="382" y="96" width="252" height="155" rx="15" fill="#dcdbe9" stroke="#8d8cab"/>
+    <text x="406" y="133" font-weight="700">One shared scorer</text><text x="406" y="167">LayerNorm → Linear</text><text x="406" y="196">→ GELU → Linear</text><text x="406" y="226" font-size="15">Same weights for every option</text>
+    <rect x="735" y="69" width="197" height="56" rx="9" fill="#e9dfc9" stroke="#ad9461"/><text x="756" y="104">A logit: z₁</text>
+    <rect x="735" y="145" width="197" height="56" rx="9" fill="#e9dfc9" stroke="#ad9461"/><text x="756" y="180">B logit: z₂</text>
+    <rect x="735" y="221" width="197" height="56" rx="9" fill="#e9dfc9" stroke="#ad9461"/><text x="756" y="256">C logit: z₃</text>
+  </g>
+  <g fill="none" stroke="#607987" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M258 97 H360 L382 125"/><path d="M258 173 H382"/><path d="M258 249 H360 L382 223"/>
+    <path d="M634 125 L735 97"/><path d="M634 173 H735"/><path d="M634 223 L735 249"/>
+  </g>
+  <text x="42" y="307" font-family="Arial,sans-serif" font-size="15" fill="#506473">Each row is a separate application of the same function; arrows do not imply separate heads.</text>
+</svg>
